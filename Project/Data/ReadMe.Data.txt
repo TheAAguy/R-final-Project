@@ -1,0 +1,1 @@
+The csv file contains the data on the top 200 movies based on box office gross. I had to convert the websites data into the csv file. The link below will take you to the site the data is from. https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/?area=XWW  
