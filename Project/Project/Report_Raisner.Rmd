@@ -1,10 +1,11 @@
 ---
-title: "Deliverable Project"
+title: "Movies, and where the real money is"
 output: html_notebook
 author: "Aaron Raisner"
 ---
 # Libraries
 This project uses several R packages to clean, transform, and visualize the movie dataset. The tidyverse collection provides tools for manipulating the data, adjusting column formats, and calculating summaries. ggplot2 is used for data visualization, allowing clear graphics for trends and distributions. Additional packages such as stringr and lubridate assist with text cleaning and date handling. These libraries together create a consistent framework for preparing and analyzing the data efficiently.
+
 ```{r}
 #Libraries
 library(tidyverse)
@@ -18,10 +19,14 @@ library(plotly)
 ```
 
 # Summary
-This project analyzed the top 200 highest-grossing films worldwide. After cleaning the dataset by correcting column names and converting money fields to numeric values, I explored how domestic and international markets contribute to total revenue, the distribution of grosses, and trends across years. The analysis revealed that worldwide grosses are highly skewed, international grosses tend to exceed domestic grosses for most films, and more recent films often perform strongly internationally. Several visualizations highlight key financial patterns in the movie industry.
+This project examined the top 200 highest-grossing films using a dataset that included worldwide gross, domestic gross, international gross, percentage splits, and release year. After cleaning the dataset by adding proper column headers and converting currency-formatted values into numeric variables, the dataset was prepared for analysis. The cleaned data contained 200 observations and 7 variables. Summary statistics showed that worldwide grosses ranged from roughly $228 million to over $2.9 billion. The mean worldwide gross was slightly above $620 million, while the median was lower, reflecting a heavily right-skewed distribution where a small number of blockbuster films earn disproportionately high revenue.
+
+Exploratory visualizations played an important role in understanding the structure of the data. Histograms helped reveal the skewness in box office earnings, while scatter plots allowed comparison between domestic and international percentages. These visuals made it easier to observe patterns that are not obvious from tables alone, such as the dominance of international markets for many modern films. Additional graphs, including bar charts of the top-grossing movies and trend lines of average revenue by year, helped highlight which films and time periods contributed most significantly to overall box office performance. Together, these visuals supported deeper interpretation of the financial dynamics of major films and provided clearer insights into the variables influencing box office success.
 
 # Purpose 
 The goal of this project is to understand box office performance using a dataset of the 200 top-grossing films worldwide. The analysis explores questions such as how domestic and international markets compare, which years produced the most high-earning films, and whether certain films stand out as outliers. This project uses data cleaning and visualization to evaluate how earnings are distributed and what factors might contribute to high performance.
+
+
 I aimed to answer the following questions:
 1.	How are worldwide grosses distributed?
 2.	Do international markets contribute more revenue than domestic markets?
@@ -104,21 +109,8 @@ ggplot(movies, aes(x = Worldwide_Gross)) +
     y = "Count of Movies"
   )
 ```
-This graph shows that most movies earn between 500M and 1.2B, but only a few earned more than $2B. This confirms extreme skewnessn as major blockbusters dominate
+This chart highlights which films earned the most money globally, showing a clear ranking of financial performance. The steep differences in bar lengths show that a few blockbuster films made dramatically more than the others. This helps illustrate how unequal box-office success can be, even among the top 200 highest-grossing movies.
 
-```{r}
-movies %>%
-  slice_max(Worldwide_Gross, n = 10) %>%
-  ggplot(aes(x = reorder(Title, Worldwide_Gross), y = Worldwide_Gross)) +
-  geom_col(fill = "purple") +
-  coord_flip() +
-  labs(
-    title = "Top 10 Highest Worldwide Grossing Movies",
-    x = "Movie Title",
-    y = "Worldwide Gross ($)"
-  )
-```
-The top 10 Highest Worldwide Grossing Movies shows how most of the top 10 movies are very close in profits.
 
 ```{r}
 ggplot(movies, aes(x = Domestic_Gross, y = International_Gross)) +
@@ -130,7 +122,7 @@ ggplot(movies, aes(x = Domestic_Gross, y = International_Gross)) +
   )
 ```
 
-Domestic vs International gross compares the profit based on domestic or international
+This scatter plot compares how much of each film’s earnings came from domestic audiences versus international audiences. The diagonal pattern helps show whether movies rely more heavily on global markets or the U.S. market. Points clustering toward the international side suggest that international audiences play a major role in overall movie profitability.
 
 ```{r}
 ggplot(movies, aes(x = as.factor(Year))) +
@@ -142,7 +134,7 @@ ggplot(movies, aes(x = as.factor(Year))) +
   ) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
-Number of Movies per Release year shows the amount of movies in a year that are in the top 200, and shows the ratio.
+This graph shows how many films in the dataset were released in each year. It helps visualize whether certain years produced more high-grossing movies, indicating possible industry trends such as expansions in global box office markets or increased blockbuster production. Peaks or drops in the bars can point to major events, for example, technological shifts, studio strategies, or external influences like economic changes or pandemics that impacted movie output.
 
 
 ```{r}
@@ -152,20 +144,7 @@ movies %>%
   ggplot(aes(x = Year, y = avg)) +
     geom_line(color = "pink", size = 1.2)
 ```
-This graph shows the average revenue brought in by year.
-
-
-```{r}
-movies %>% 
-    slice_max(Worldwide_Gross, n = 10) %>%
-    ggplot(aes(x = reorder(Title, Worldwide_Gross), y = Worldwide_Gross)) +
-        geom_col(fill = "darkred") +
-        coord_flip()
-```
-
-The worldwide gross graph shows how close certain movies are profit wise. 
-
-
+This graph shows the average revenue brought in by year.Similar to the releases by year, this helps identify trends. You can see where the profits dipped and spiked, typically due to external causes such as a recession or pandimic. 
 
 
 ```{r}
@@ -174,7 +153,7 @@ ggplot(movies, aes(y = Worldwide_Gross)) +
   labs(title = "Boxplot of Worldwide Gross")
 ```
 
-The boxplot of worldwide gross shows the distribution of the profit.
+The worldwide gross boxplot displays the distribution of global box office earnings across the dataset. Because the worldwide totals include both domestic and international markets, the overall values tend to be higher, and the boxplot often shows a larger spread. The presence of extreme outliers—major blockbuster films—indicates that a handful of movies earn dramatically more than the rest of the group, reinforcing how global appeal can significantly boost total revenue.
 
 ```{r}
 ggplot(movies, aes(y = Domestic_Gross)) +
@@ -182,9 +161,7 @@ ggplot(movies, aes(y = Domestic_Gross)) +
   labs(title = "Boxplot of Domestic Gross")
 ```
 
-The Domestic gross shows the distrabution for profits domesticly. 
-
-
+The boxplot for domestic gross shows how much money movies typically make in the United States and highlights the spread of the data. The placement of the median line inside the box indicates whether most films earn relatively modest amounts domestically or whether the earnings are more evenly spread. The whiskers and any outliers show that a small number of films make exceptionally high domestic revenue compared to the majority, which demonstrates how competitive and uneven the U.S. box office can be.
 
 
 ```{r}
@@ -213,40 +190,7 @@ data_dict <- data.frame(
 )
 
 print(data_dict)
-```
-
-
-
-
-
-```{r}
-ggplot(movies_clean, aes(x = Worldwide_Gross)) +
-  geom_histogram(bins = 30) +
-  scale_x_log10() +
-  labs(
-    title = "Distribution of Worldwide Gross (Log Scale)",
-    x = "Worldwide Gross (log10 USD)",
-    y = "Number of Films"
-  )
-```
-
-This graph shows a more detailed breakdown of the worldwide gross.
-
-
-```{r}
-# Summary statistics for numeric features
-summary(select_if(movies, is.numeric))
-
-# Histograms for continuous variables
-hist(movies$Worldwide_Gross, main="Worldwide Gross", xlab="USD", col="pink")
-hist(movies$Domestic_Gross, main="Domestic Gross", xlab="USD", "green")
-hist(movies$International_Gross, main="International Gross", xlab="USD", col= "blue")
-
-# Table for categorical variable
-table(movies$Year)
-
-```
-
+``` 
 
 
 
@@ -269,7 +213,8 @@ This project demonstrates that the worldwide movie market is dominated by intern
 
 Limitations include only using the top 200 films and not accounting for inflation or genre differences. Future work could explore genre effects, budget correlations, or compare streaming-era films.
 
-
+# Referances 
+https://www.boxofficemojo.com/chart/ww_top_lifetime_gross/?area=XWW  
 
 
 
